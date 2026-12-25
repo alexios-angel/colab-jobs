@@ -1,0 +1,55 @@
+[project]
+name = "colab-jobs"
+version = "0.1.0"
+description = "Run a long Python script on a Google Colab machine and get its files back"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+dependencies = ["google-colab-cli>=0.8.1,<1"]
+keywords = ["colab", "gpu", "jobs", "machine-learning", "notebook", "remote"]
+
+[project.scripts]
+colab-jobs = "colab_jobs.cli:main"
+
+[project.entry-points."colab_jobs.backends"]
+colab = "colab_jobs.colab:Colab"
+local = "colab_jobs.local:Local"
+
+[dependency-groups]
+dev = ["pytest>=9", "pytest-xdist>=3.8", "ruff>=0.17", "ty>=0.0.1"]
+
+[build-system]
+requires = ["uv_build>=0.12,<0.13"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers --strict-config --numprocesses auto --maxprocesses 8 -m 'not colab'"
+filterwarnings = ["error"]
+markers = ["colab: rents a small machine from Google Colab, so you have to be signed in"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = [
+    "ANN", "ARG", "B", "C90", "D100", "D101", "D102", "D103", "D104", "E", "F", "I",
+    "PLR0911", "PLR0912", "PLR0913", "PLR0915", "PTH", "RUF", "SIM", "UP",
+]
+ignore = [
+    "PTH110", "PTH112", "PTH113", # before Python 3.14, Path raises where it may not look; os.path says no
+    "ANN401"] # Any is right where a foreign library gives it
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.ruff.lint.pylint]
+max-args = 8
+max-statements = 40
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["ANN", "ARG", "D"]
+
+[tool.ty.terminal]
+error-on-warning = true

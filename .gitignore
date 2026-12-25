@@ -1,0 +1,63 @@
+# What git leaves out. A pattern that starts with / counts only in this folder, others at any depth.
+# To see which line hides a file: git check-ignore -v FILE
+
+# Hidden files here, and hidden folders anywhere, are settings and caches of editors, AI assistants
+# and other tools, and differ from person to person. All are left out, new tools included. What a
+# project shares is named.
+/.*
+.*/
+!/.gitignore
+!/.gitattributes
+!/.editorconfig
+!/.pre-commit-config.yaml
+!/.python-version
+!/.github/
+
+# Notes, plans and drafts, by people or by AI assistants, stay out as well. AGENTS.md is the one
+# file with instructions for AI assistants that a project shares.
+/*.md
+CLAUDE.md
+CLAUDE.local.md
+GEMINI.md
+!/README.md
+!/LICENSE.md
+!/CHANGELOG.md
+!/CONTRIBUTING.md
+!/CODE_OF_CONDUCT.md
+!/SECURITY.md
+!/AGENTS.md
+/scratch/
+/tmp/
+
+# Passwords and keys. This is a net and not a safe: look at what you commit.
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*credentials*.json
+client_secret*.json
+/*token*.json
+/client*.json
+/CLIENT*.json
+
+# Made by Python and its tools. uv.lock is not here: it is shared, so that all test the same versions.
+__pycache__/
+*.py[cod]
+*.egg-info/
+/build/
+/dist/
+/htmlcov/
+/coverage.xml
+/venv/
+
+# Left behind by operating systems, editors and merges
+.DS_Store
+Thumbs.db
+desktop.ini
+*:Zone.Identifier
+*~
+*.sw[op]
+*.orig
+*.rej
+*.log
